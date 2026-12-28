@@ -1,8 +1,0 @@
-# Tool and permission checks
-- Local Android SDK 35, JDK 21, Gradle 8.9, bundled Kotlin/JUnit, SQLite via Python, Git and existing local signing key available for offline/free reproduction.
-- ADB returned an empty device list; no installed emulator/system image or /dev/kvm was available. No physical phone or Android emulator test run.
-- BrowserStack connector capability discovery identified mobile-device control as relevant and described real-device sessions as consuming account device minutes and requiring an uploaded app. No verified free entitlement or existing authorized app upload/session was available from the exposed controls. Did not upload an app, open a session, or spend credits.
-- Context7 SQLite official-docs index /websites/sqlite_docs confirmed bound text numeric affinity differs from Java-style hexadecimal input. Sources: https://www.sqlite.org/datatype3.html and https://www.sqlite.org/lang_expr.html. Local JVM and SQLite reproductions are primary evidence.
-- GitHub installed repositories search for growmeter: zero returned. GitLab member projects search for growmeter: zero returned. No configured local remote; no GitHub or GitLab write, push, CI run or new repo. Continue with verified local Git bundle.
-- Local Rust compiler/Cargo and Android NDK unavailable; no Rust code changed and no Rust test run. Previous isolated Rust validation is historical. No new external code submission.
-- Library is the intended persistence destination for final APK, report, verified Git backup. No unrelated cloud/payment plugins invoked; no paid service, production deployment, or store submission.
