@@ -1,7 +1,0 @@
-XML parsed: app/src/main/AndroidManifest.xml
-XML parsed: app/src/main/res/values/styles.xml
-PASS: no network/camera/storage permissions declared
-PASS: automatic backup disabled in manifest
-PASS: matching JNI symbol name calibrateNative
-PASS: matching JNI symbol name durationNative
-NOTE: static checks only, Android linking and APK not verified
