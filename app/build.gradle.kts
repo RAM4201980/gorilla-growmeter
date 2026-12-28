@@ -7,8 +7,8 @@ android {
         applicationId = "tech.hcgt.growmeter"
         minSdk = 26
         targetSdk = 35
-        versionCode = 9
-        versionName = "0.2.6-dev"
+        versionCode = 10
+        versionName = "0.2.7-dev"
     }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }

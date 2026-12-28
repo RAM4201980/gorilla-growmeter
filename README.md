@@ -1,6 +1,8 @@
-**Current beta [v0.2.6 test guide](docs/TRANSPARENCY-v0.2.6.md)** · The older milestones below describe previous builds.
+**Current Android beta [v0.2.7 Field tools](docs/FIELD-TOOLS-v0.2.7.md)** · [Test APK](apk/GrowMeter-v0.2.7-Test.apk) · [Sandbox evidence](evidence/v0.2.7)
 
-> **Current development: v0.2.5-dev (debug regression fixes).** See [debug validation](docs/DEBUG-VALIDATION-2026-12-28.md) for reproduced map, backup and sensor-diagnostic defects, 106 passed JVM/SQLite tests, and remaining phone-validation limits.
+**Previous beta [v0.2.6 test guide](docs/TRANSPARENCY-v0.2.6.md)** · The older milestones below describe previous builds.
+
+> **Historical checkpoint v0.2.5-dev (debug regression fixes).** See [debug validation](docs/DEBUG-VALIDATION-2026-12-28.md) for reproduced map, backup and sensor-diagnostic defects, 106 passed JVM/SQLite tests, and remaining phone-validation limits.
 
 > **Current development: v0.2.4-dev (source-specific lux to PPFD).** See [spectrum-factor update](docs/SPECTRUM-CONVERSION-2026-12-28.md) for the approximate conversion calculator, provenance, custom factor, and validation limitations. No universal multiplier or measured-spectrum claim.
 

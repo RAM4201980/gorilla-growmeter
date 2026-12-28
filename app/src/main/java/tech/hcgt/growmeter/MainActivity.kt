@@ -252,6 +252,7 @@ class MainActivity : Activity(), SensorEventListener {
         calibration=line(meter,"",13f,muted)
         button(meter,"Save reading"){currentValues()?.let{save("lux",it)}?:msg("No usable sensor reading")}
         button(meter,"Reset session stats"){resetStats(); renderReading()}
+        buildFieldTools(content)
         buildCanopyMeasurement(content)
         buildSensorDiagnostics(content)
         buildRawLab(content)
@@ -280,6 +281,8 @@ class MainActivity : Activity(), SensorEventListener {
         button(profileCard,"Switch / save profile"){
             val name=profileInput.text.toString().trim()
             if(name.isEmpty()||name.length>80){msg("Enter a profile name of 1–80 characters");return@button}
+            stopTools();bubble.start();noiseReport="";leakReport=""
+            noiseInfo.text="Ready for new profile";leakInfo.text="Ready"
             profile=name;space=spaceSpinner.selectedItem.toString()
             prefs.edit().putString("profile",profile).putString("space",space).apply()
             mapName.setText("");loadAdjustment(false);ref.setText("");checkLux.setText("")
@@ -376,6 +379,7 @@ class MainActivity : Activity(), SensorEventListener {
         line(help,"No account, ads, subscription, mandatory diffuser or paid light-source selection in this build.",14f)
         line(help,"Phone: ${Build.MANUFACTURER} ${Build.MODEL} · Android ${Build.VERSION.RELEASE}",13f,muted)
         line(help,"If readings do not change, check that the sensor is uncovered and that the reported range is not reached. A zero event is a sensor report, not proof of darkness. A reference meter is needed to establish absolute accuracy.",13f,muted)
+        line(help,"Microphone permission is optional for short equipment checks. Only the numeric baseline and any saved notes persist.",13f,muted)
         line(help,"Camera permission is optional, requested only for visual samples or experimental RAW capture. The system camera may retain its own images; RAW lab retains numeric sample notes only when saved. Neither is a calibrated spectral or PPFD measurement.",13f,muted)
         button(help,"Close app"){finish()}
         line(content,"Calculation engine: "+if(MeterMath.rustLoaded)"Rust JNI" else "Kotlin fallback (Rust library not loaded)",12f,muted)
@@ -388,12 +392,138 @@ class MainActivity : Activity(), SensorEventListener {
         exportProfile?.let{outState.putString("exportName",it.first);outState.putString("exportSpace",it.second)}
         super.onSaveInstanceState(outState)
     }
+    private lateinit var bubble:LevelBubble
+    private lateinit var leakInfo:TextView
+    private lateinit var noiseInfo:TextView
+    private lateinit var thresholdInput:EditText
+    private val noise by lazy{NoiseCheck(this)}
+    private var measuringAudio=false
+    private var noiseReport=""
+    private var leak:Tools.Leaks?=null
+    private var leakStart=0L
+    private var leakReport=""
+    private fun noiseKey()="noise:"+adjustmentKey()
+    private fun stopTools(){
+        bubble.stop()
+        noise.cancel()
+        if(measuringAudio)noiseInfo.text="Sample cancelled"
+        measuringAudio=false
+        finishLeak()
+    }
+    private fun reportLeak(){
+        val check=leak?:return
+        val first=check.first?.let{stamp(it)}?:"none detected"
+        leakInfo.text="Checking raw lux since ${stamp(leakStart)}\nThreshold ${check.threshold} lx · peak ${if(check.limited)"at least " else ""}${check.peak} lx\nBright episodes ${check.count} · first $first · invalid events ${check.invalid}"
+    }
+    private fun finishLeak(){
+        if(leak==null)return
+        reportLeak()
+        leakReport=leakInfo.text.toString().replaceFirst("Checking","Checked")+"\nStopped ${stamp(System.currentTimeMillis())}"
+        leakInfo.text=leakReport
+        leak=null
+        thresholdInput.isEnabled=true
+    }
+    private fun recordTool(text:String){
+        if(text.isBlank()||text.length>1000)return msg("Complete a check first")
+        save("note",ContentValues().apply{put("note",text)})
+    }
+    private fun buildFieldTools(parent:LinearLayout){
+        val tools=section(parent,"Field tools")
+        bubble=LevelBubble(this)
+        tools.addView(bubble,LinearLayout.LayoutParams(-1,dp(90)))
+        line(tools,"Keep the screen face up. Center the bubble within 3° before measuring.",13f,muted)
+        val panel=col()
+        button(tools,"Light leaks · Noise · Power cost"){
+            if(panel.visibility==View.VISIBLE){
+                finishLeak()
+                if(measuringAudio){noise.cancel();measuringAudio=false;noiseInfo.text="Cancelled"}
+                panel.visibility=View.GONE
+            }else panel.visibility=View.VISIBLE
+        }
+        tools.addView(panel)
+        panel.visibility=View.GONE
+        line(panel,"Light leak check",18f,mint,true)
+        line(panel,"Start during planned darkness. Uses the latest raw sensor value and subsequent events. Dim the display to reduce reflections. A phone can miss faint light. Stop before leaving this screen.",13f)
+        line(panel,"Threshold in raw lux · reported step ${sensor?.resolution?.toString()?:"unknown"} lx. Closing tools or pausing stops the check.",13f,muted)
+        thresholdInput=input(panel,"Threshold in lx","1",true)
+        leakInfo=line(panel,"Ready · foreground only")
+        button(panel,"Start light check"){
+            if(leak!=null)return@button msg("Already checking")
+            val limit=thresholdInput.text.toString().toDoubleOrNull()
+            val max=sensor?.maximumRange?.toDouble()?:0.0
+            if(limit==null||!limit.isFinite()||limit<=0||(max>0&&limit>=max))return@button msg("Choose a positive threshold below the sensor limit")
+            val now=live.current
+            if(!active || live.held!=null || now==null)return@button msg("Resume live lux and release Hold first")
+            leakStart=System.currentTimeMillis()
+            leakReport=""
+            leak=Tools.Leaks(limit).apply{observe(now.rawLux,leakStart)}
+            thresholdInput.isEnabled=false
+            reportLeak()
+        }
+        button(panel,"Stop light check"){finishLeak()}
+        button(panel,"Save stopped light check"){recordTool(leakReport)}
+        line(panel,"Equipment noise",18f,mint,true)
+        line(panel,"Compare 3-second samples at the same distance and orientation. dBFS is relative to the microphone signal. Automatic gain can change it. No audio is stored. This cannot diagnose a fault or measure sound safety.",13f)
+        noiseInfo=line(panel,"Optional microphone · tap below to begin")
+        fun capture(baseline:Boolean){
+            if(checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)!=android.content.pm.PackageManager.PERMISSION_GRANTED){
+                requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO),211)
+                return
+            }
+            val prefs=getSharedPreferences("local",MODE_PRIVATE)
+            val key=noiseKey()
+            val base=Double.fromBits(prefs.getLong(key,Double.NaN.toBits()))
+            if(!baseline&&!base.isFinite())return msg("Take a baseline for this profile first")
+            val started=noise.sample{value,reason->
+                measuringAudio=false
+                if(value==null)noiseInfo.text=reason
+                else{
+                    if(baseline)prefs.edit().putLong(key,value.toBits()).apply()
+                    noiseReport=if(baseline)"Noise baseline %.1f dBFS".format(java.util.Locale.US,value)
+                    else "Noise %.1f dBFS · baseline %.1f · change %+.1f dB".format(java.util.Locale.US,value,base,value-base)
+                    noiseInfo.text=noiseReport
+                }
+            }
+            if(started){measuringAudio=true;noiseReport="";noiseInfo.text="Sampling microphone for 3 seconds…"}
+            else msg("Wait for the current sample to finish")
+        }
+        button(panel,"Set / replace noise baseline"){capture(true)}
+        button(panel,"Compare equipment noise"){capture(false)}
+        button(panel,"Cancel microphone sample"){
+            if(measuringAudio){noise.cancel();measuringAudio=false;noiseInfo.text="Cancelled"}
+        }
+        button(panel,"Save numeric noise result"){recordTool(noiseReport)}
+        line(panel,"Electricity cost",18f,mint,true)
+        line(panel,"Enter combined watts, hours per day and your flat rate in dollars per kWh. Excludes fixed fees and time-of-use changes.",13f)
+        val watts=input(panel,"Total watts",numeric=true)
+        val hours=input(panel,"Hours per day (0–24)",numeric=true)
+        val rate=input(panel,"USD per kWh",numeric=true)
+        val billInfo=line(panel,"Daily · 30 days · 365 days")
+        val clearBill=object:android.text.TextWatcher{
+            override fun beforeTextChanged(s:CharSequence?,start:Int,count:Int,after:Int){}
+            override fun onTextChanged(s:CharSequence?,start:Int,before:Int,count:Int){billInfo.text="Calculate to update the estimate"}
+            override fun afterTextChanged(s:android.text.Editable?){}
+        }
+        listOf(watts,hours,rate).forEach{it.addTextChangedListener(clearBill)}
+        fun calculate():String{
+            fun read(field:EditText)=field.text.toString().trim().replace(',','.').toDoubleOrNull()?:Double.NaN
+            val w=read(watts);val h=read(hours);val r=read(rate)
+            val bill=Tools.bill(w,h,r)
+            if(bill==null){billInfo.text="Check watts, hours (0–24) and rate";return ""}
+            val result="Power estimate · $w W × $h h/day at USD $r/kWh\n%.3f kWh/day · USD %.2f/day\nUSD %.2f per 30 days · USD %.2f/year".format(java.util.Locale.US,bill.kwh,bill.daily,bill.month,bill.year)
+            billInfo.text=result
+            return result
+        }
+        button(panel,"Calculate cost"){calculate()}
+        button(panel,"Calculate and save cost"){calculate().takeIf{it.isNotEmpty()}?.let{recordTool(it)}}
+    }
+
     override fun onResume(){
-        super.onResume()
+        super.onResume();bubble.start()
         if(!userPaused)startSensor() else renderReading()
         clockHandler.removeCallbacks(clockTick);clockHandler.post(clockTick)
     }
-    override fun onPause(){clockHandler.removeCallbacks(clockTick);clearCanopyReference();clearRawLab();stopSensor();super.onPause()}
+    override fun onPause(){stopTools();clockHandler.removeCallbacks(clockTick);clearCanopyReference();clearRawLab();stopSensor();super.onPause()}
     override fun onDestroy(){clockHandler.removeCallbacks(clockTick);clearRawLab();store.close();super.onDestroy()}
     private fun choice(parent:LinearLayout,label:String,values:List<String>):Spinner {
         line(parent,label,13f,muted)
@@ -562,6 +692,8 @@ class MainActivity : Activity(), SensorEventListener {
     }
     override fun onRequestPermissionsResult(requestCode:Int,permissions:Array<out String>,grantResults:IntArray){
         super.onRequestPermissionsResult(requestCode,permissions,grantResults)
+        if(requestCode==211)msg(if(grantResults.firstOrNull()==android.content.pm.PackageManager.PERMISSION_GRANTED)
+            "Microphone enabled. Tap again to sample." else "Microphone denied. Other tools remain available.")
         if(requestCode==210)msg(if(grantResults.firstOrNull()==android.content.pm.PackageManager.PERMISSION_GRANTED)
             "Camera permission granted. Confirm your setup again, then tap capture." else "Camera permission denied; the lux meter still works.")
     }
@@ -946,7 +1078,7 @@ class MainActivity : Activity(), SensorEventListener {
         applyAwake();renderReading()
     }
     private fun stopSensor(){
-        checkedSample=null;rejectedSample=null;manager.unregisterListener(this);active=false;live.stop();applyAwake();renderReading()
+        finishLeak();checkedSample=null;rejectedSample=null;manager.unregisterListener(this);active=false;live.stop();applyAwake();renderReading()
     }
     private fun restartAfterCalibration(){
         resetStats();val wasActive=active;stopSensor();if(wasActive&&!userPaused)startSensor()
@@ -955,6 +1087,11 @@ class MainActivity : Activity(), SensorEventListener {
     override fun onSensorChanged(event:SensorEvent){
         if(!active||event.sensor.type!=Sensor.TYPE_LIGHT)return
         val sample=live.ingest(event.values.firstOrNull()?.toDouble(),event.sensor.maximumRange.toDouble(),factor,System.currentTimeMillis())
+        leak?.let{
+            val raw=if(live.issue==LiveMeter.Issue.RANGE_LIMIT)event.sensor.maximumRange.toDouble() else sample?.rawLux
+            it.observe(raw,System.currentTimeMillis(),live.issue==LiveMeter.Issue.RANGE_LIMIT)
+            reportLeak()
+        }
         if(sample!=null){
             val lux=sample.lux
             count++;mean+=(lux-mean)/count;minimum=minOf(minimum,lux);maximum=maxOf(maximum,lux)
