@@ -1,0 +1,11 @@
+
+  - button "Close"
+  - generic: Standard Error
+  - code: "Compiling playground v0.0.1 (/playground) Finished `test` profile [unoptimized + debuginfo] target(s) in 0.44s Running unittests src/lib.rs (target/debug/build/playground/ca8b29c070372f88/out/playground-ca8b29c070372f88) Doc-tests playground"
+  - generic: Standard Output
+  - code: "running 14 tests test tests::boundary_minute ... ok test tests::darkness ... ok test tests::inf_invalid ... ok test tests::factor_bounds ... ok test tests::jni_calibration ... ok test tests::jni_duration ... ok test tests::measured ... ok test tests::nan_invalid ... ok test tests::out_of_range ... ok test tests::overnight ... ok test tests::overflow_invalid ... ok test tests::negative_invalid ... ok test tests::same_time ... ok test tests::same_day ... ok test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s running 0 tests test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+  - textbox [disabled]
+  - button "Send ⏎" [disabled]:
+    - text: Send
+    - generic: ⏎
+  - button "⋮" [disabled]

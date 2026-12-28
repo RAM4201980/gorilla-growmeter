@@ -1,0 +1,27 @@
+Prior APK signer:
+Signer #1 certificate DN: CN=Android Debug, O=Android, C=US
+Signer #1 certificate SHA-256 digest: ab8d4a25aabbafc9216833cce6d2e2e6d8e656ad3227beb34a45ce32b3e0ca91
+Signer #1 certificate SHA-1 digest: 25351904d02a3337fc1937cf2b6c51f2e29bf4de
+Signer #1 certificate MD5 digest: c33219dfeefe7c6bd290c62a4ce14034
+New APK signer:
+Signer #1 certificate DN: CN=Android Debug, O=Android, C=US
+Signer #1 certificate SHA-256 digest: ab8d4a25aabbafc9216833cce6d2e2e6d8e656ad3227beb34a45ce32b3e0ca91
+Signer #1 certificate SHA-1 digest: 25351904d02a3337fc1937cf2b6c51f2e29bf4de
+Signer #1 certificate MD5 digest: c33219dfeefe7c6bd290c62a4ce14034
+Signing certificate matches prior APK
+APK permissions:
+package: tech.hcgt.growmeter
+uses-permission: name='android.permission.CAMERA'
+Only CAMERA permission requested; no INTERNET or BLUETOOTH permission
+package: name='tech.hcgt.growmeter' versionCode='6' versionName='0.2.3-dev' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+  uses-feature-not-required: name='android.hardware.camera'
+  uses-feature-not-required: name='android.hardware.camera.any'
+  uses-feature-not-required: name='android.hardware.camera.autofocus'
+  uses-feature-not-required: name='android.hardware.sensor.light'
+  uses-feature: name='android.hardware.faketouch'
+  uses-feature-not-required: name='android.hardware.camera'
+Archive integrity:
+No errors detected in compressed data of offline/build/Gorilla-GrowMeter-debug.apk.
+Unchanged database schema:
+Schema and packaged schema match prior version
+b653e083027e6c59e710b8f4884e11bc6255ee4d71f8481e9a6761aca1a8ea4d  offline/build/Gorilla-GrowMeter-debug.apk

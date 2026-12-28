@@ -1,0 +1,67 @@
+Old and new APK identity
+package: name='tech.hcgt.growmeter' versionCode='1' versionName='0.1.0-dev' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+minSdkVersion:'26'
+targetSdkVersion:'35'
+application-label:'Gorilla GrowMeter'
+application: label='Gorilla GrowMeter' icon=''
+package: name='tech.hcgt.growmeter' versionCode='2' versionName='0.1.1-dev' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+minSdkVersion:'26'
+targetSdkVersion:'35'
+application-label:'Gorilla GrowMeter'
+application: label='Gorilla GrowMeter' icon=''
+Original certificate
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=Android Debug, O=Android, C=US
+Signer #1 certificate SHA-256 digest: ab8d4a25aabbafc9216833cce6d2e2e6d8e656ad3227beb34a45ce32b3e0ca91
+Signer #1 certificate SHA-1 digest: 25351904d02a3337fc1937cf2b6c51f2e29bf4de
+Signer #1 certificate MD5 digest: c33219dfeefe7c6bd290c62a4ce14034
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 31c2695ba38e5a318229c3d66daf469b26275510de504bd061cb81f56240d168
+Signer #1 public key SHA-1 digest: 734c1beb827062f526cf840de80752eb17b00b68
+Signer #1 public key MD5 digest: 65ae334add30ce5fc416c1353d3cbeaa
+New certificate
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=Android Debug, O=Android, C=US
+Signer #1 certificate SHA-256 digest: ab8d4a25aabbafc9216833cce6d2e2e6d8e656ad3227beb34a45ce32b3e0ca91
+Signer #1 certificate SHA-1 digest: 25351904d02a3337fc1937cf2b6c51f2e29bf4de
+Signer #1 certificate MD5 digest: c33219dfeefe7c6bd290c62a4ce14034
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 31c2695ba38e5a318229c3d66daf469b26275510de504bd061cb81f56240d168
+Signer #1 public key SHA-1 digest: 734c1beb827062f526cf840de80752eb17b00b68
+Signer #1 public key MD5 digest: 65ae334add30ce5fc416c1353d3cbeaa
+CERTIFICATE MATCH: ab8d4a25aabbafc9216833cce6d2e2e6d8e656ad3227beb34a45ce32b3e0ca91
+Verification succesful
+No errors detected in compressed data of /workspace/scratch/440b6fa3d24c/hcgt-gorilla-growmeter-git/offline/build/Gorilla-GrowMeter-debug.apk.
+package: tech.hcgt.growmeter
+No INTERNET, CAMERA, or external-storage permission declared
+  Class descriptor  : 'Ltech/hcgt/growmeter/LiveMeter;'
+  Class descriptor  : 'Ltech/hcgt/growmeter/MainActivity;'
+  Class descriptor  : 'Ltech/hcgt/growmeter/RecordBackup;'
+  Class descriptor  : 'Ltech/hcgt/growmeter/RecordStore;'
+APK SHA-256
+7dd4fc97cd4abb79a408334b957014f0af8f9de77e6d773920e14044de0511d8  /workspace/scratch/440b6fa3d24c/hcgt-gorilla-growmeter-git/apk/HCGT-Gorilla-GrowMeter-debug.apk
+111dec4a9b96b09ccce964cb562d9031f4d4303bf38a396d0c874323ec756e4d  /workspace/scratch/440b6fa3d24c/hcgt-gorilla-growmeter-git/offline/build/Gorilla-GrowMeter-debug.apk
+Delivered APK equals final compiled APK
+SQLite schema unchanged from previous tagged source
+ADB devices:
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+List of devices attached
+
+No KVM hardware device available

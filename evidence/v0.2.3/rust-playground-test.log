@@ -1,0 +1,7 @@
+User explicitly approved sending only engine/src/raw_calibration.rs and its synthetic unit tests to Rust Playground (https://play.rust-lang.org/).
+Stable, debug, Test action; isolated module, not whole crate or Android JNI build.
+  - generic: Standard Error
+  - code: "Compiling playground v0.0.1 (/playground) Finished `test` profile [unoptimized + debuginfo] target(s) in 0.63s Running unittests src/lib.rs (target/debug/build/playground/ca8b29c070372f88/out/playground-ca8b29c070372f88) Doc-tests playground"
+  - generic: Standard Output
+  - code: "running 8 tests test tests::black_and_cfa_average ... ok test tests::explicit_lux_ratio_only ... ok test tests::rejects_clipping_and_nonfinite ... ok test tests::rejects_invalid_training ... ok test tests::no_extrapolation ... ok test tests::separate_holdout_and_profile_scope ... ok test tests::signal_is_not_lux ... ok test tests::rejects_poor_holdout ... ok test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s running 0 tests test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+

@@ -1,0 +1,44 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=Android Debug, O=Android, C=US
+Signer #1 certificate SHA-256 digest: ab8d4a25aabbafc9216833cce6d2e2e6d8e656ad3227beb34a45ce32b3e0ca91
+Signer #1 certificate SHA-1 digest: 25351904d02a3337fc1937cf2b6c51f2e29bf4de
+Signer #1 certificate MD5 digest: c33219dfeefe7c6bd290c62a4ce14034
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 31c2695ba38e5a318229c3d66daf469b26275510de504bd061cb81f56240d168
+Signer #1 public key SHA-1 digest: 734c1beb827062f526cf840de80752eb17b00b68
+Signer #1 public key MD5 digest: 65ae334add30ce5fc416c1353d3cbeaa
+package: name='tech.hcgt.growmeter' versionCode='7' versionName='0.2.4-dev' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+minSdkVersion:'26'
+targetSdkVersion:'35'
+uses-permission: name='android.permission.CAMERA'
+application-label:'Gorilla GrowMeter'
+application: label='Gorilla GrowMeter' icon=''
+application-debuggable
+launchable-activity: name='tech.hcgt.growmeter.MainActivity'  label='' icon=''
+feature-group: label=''
+  uses-feature-not-required: name='android.hardware.camera'
+  uses-feature-not-required: name='android.hardware.camera.any'
+  uses-feature-not-required: name='android.hardware.camera.autofocus'
+  uses-feature-not-required: name='android.hardware.sensor.light'
+  uses-feature: name='android.hardware.faketouch'
+  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'
+main
+supports-screens: 'small' 'normal' 'large' 'xlarge'
+supports-any-density: 'true'
+locales: '--_--'
+densities: '160'
+Verification succesful
+a09edf7b60e0ab454293ea9d8d74b6677046c3f2f06b9d144c5719dceb54fb11  apk/HCGT-Gorilla-GrowMeter-v0.2.4-debug.apk
+a09edf7b60e0ab454293ea9d8d74b6677046c3f2f06b9d144c5719dceb54fb11  /workspace/scratch/440b6fa3d24c/deliverables/HCGT-Gorilla-GrowMeter-v0.2.4-debug.apk
+Schema diff against previous release:
+Prior signer:
+Signer #1 certificate SHA-256 digest: ab8d4a25aabbafc9216833cce6d2e2e6d8e656ad3227beb34a45ce32b3e0ca91
+Native libraries:

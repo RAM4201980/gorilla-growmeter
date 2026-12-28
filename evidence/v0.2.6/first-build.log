@@ -1,0 +1,99 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Task :assembleAndTestDebug
+/workspace/scratch/440b6fa3d24c/recovery/GrowMeter/app/src/main/java/tech/hcgt/growmeter/MainActivity.kt:171:31: warning: unnecessary safe call on a non-null receiver of type Bundle?
+            savedInstanceState?.getString("captureSpace")?.let { n to it }
+                              ^
+/workspace/scratch/440b6fa3d24c/recovery/GrowMeter/app/src/main/java/tech/hcgt/growmeter/MainActivity.kt:174:31: warning: unnecessary safe call on a non-null receiver of type Bundle?
+            savedInstanceState?.getString("exportSpace")?.let { n to it }
+                              ^
+/workspace/scratch/440b6fa3d24c/recovery/GrowMeter/app/src/main/java/tech/hcgt/growmeter/MainActivity.kt:190:33: warning: 'getter for systemWindowInsetLeft: Int' is deprecated. Deprecated in Java
+            v.setPadding(insets.systemWindowInsetLeft,insets.systemWindowInsetTop,
+                                ^
+/workspace/scratch/440b6fa3d24c/recovery/GrowMeter/app/src/main/java/tech/hcgt/growmeter/MainActivity.kt:190:62: warning: 'getter for systemWindowInsetTop: Int' is deprecated. Deprecated in Java
+            v.setPadding(insets.systemWindowInsetLeft,insets.systemWindowInsetTop,
+                                                             ^
+/workspace/scratch/440b6fa3d24c/recovery/GrowMeter/app/src/main/java/tech/hcgt/growmeter/MainActivity.kt:191:24: warning: 'getter for systemWindowInsetRight: Int' is deprecated. Deprecated in Java
+                insets.systemWindowInsetRight,insets.systemWindowInsetBottom)
+                       ^
+/workspace/scratch/440b6fa3d24c/recovery/GrowMeter/app/src/main/java/tech/hcgt/growmeter/MainActivity.kt:191:54: warning: 'getter for systemWindowInsetBottom: Int' is deprecated. Deprecated in Java
+                insets.systemWindowInsetRight,insets.systemWindowInsetBottom)
+                                                     ^
+/workspace/scratch/440b6fa3d24c/recovery/GrowMeter/app/src/main/java/tech/hcgt/growmeter/MainActivity.kt:437:46: warning: condition 'paired==null' is always 'false'
+            if(estimate==null||sample==null||paired==null){msg("No valid reference-based estimate");return@button}
+                                             ^
+/workspace/scratch/440b6fa3d24c/recovery/GrowMeter/app/src/main/java/tech/hcgt/growmeter/RawCameraLab.kt:81:40: warning: 'createCaptureSession((Mutable)List<Surface!>, CameraCaptureSession.StateCallback, Handler?): Unit' is deprecated. Deprecated in Java
+                                camera.createCaptureSession(listOf(surface),object:CameraCaptureSession.StateCallback(){
+                                       ^
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Verification succesful
+package: name='tech.hcgt.growmeter' versionCode='9' versionName='0.2.6-dev' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+minSdkVersion:'26'
+targetSdkVersion:'35'
+uses-permission: name='android.permission.CAMERA'
+application-label:'Gorilla GrowMeter'
+application: label='Gorilla GrowMeter' icon=''
+application-debuggable
+launchable-activity: name='tech.hcgt.growmeter.MainActivity'  label='' icon=''
+feature-group: label=''
+  uses-feature-not-required: name='android.hardware.camera'
+  uses-feature-not-required: name='android.hardware.camera.any'
+  uses-feature-not-required: name='android.hardware.camera.autofocus'
+  uses-feature-not-required: name='android.hardware.sensor.light'
+  uses-feature: name='android.hardware.faketouch'
+  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'
+main
+supports-screens: 'small' 'normal' 'large' 'xlarge'
+supports-any-density: 'true'
+locales: '--_--'
+densities: '160'
+JUnit version 4.13.2
+....E.....E.................................................................................
+Time: 0.352
+There were 2 failures:
+1) percentInLabel(tech.hcgt.growmeter.TransparencyTest)
+java.util.UnknownFormatConversionException: Conversion = ' '
+	at java.base/java.util.Formatter.parse(Formatter.java:2852)
+	at java.base/java.util.Formatter.format(Formatter.java:2774)
+	at java.base/java.util.Formatter.format(Formatter.java:2728)
+	at java.base/java.lang.String.format(String.java:4420)
+	at tech.hcgt.growmeter.Transparency$Snapshot.summary(Transparency.kt:45)
+	at tech.hcgt.growmeter.TransparencyTest.percentInLabel(TransparencyTest.kt:45)
+2) changes(tech.hcgt.growmeter.TransparencyTest)
+java.util.UnknownFormatConversionException: Conversion = '%'
+	at java.base/java.util.Formatter.parse(Formatter.java:2836)
+	at java.base/java.util.Formatter.format(Formatter.java:2774)
+	at java.base/java.util.Formatter.format(Formatter.java:2728)
+	at java.base/java.lang.String.format(String.java:4420)
+	at tech.hcgt.growmeter.Transparency$Snapshot.summary(Transparency.kt:45)
+	at tech.hcgt.growmeter.Transparency.compare(Transparency.kt:60)
+	at tech.hcgt.growmeter.TransparencyTest.changes(TransparencyTest.kt:40)
+
+FAILURES!!!
+Tests run: 90,  Failures: 2
+
+
+> Task :assembleAndTestDebug FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':assembleAndTestDebug'.
+> Process 'command 'bash'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 50s
+1 actionable task: 1 executed

@@ -1,0 +1,5 @@
+tasks.register('assembleAndTestDebug', Exec) {
+    description = 'Build, sign, verify APK with Android SDK tools; run pure Kotlin JUnit tests.'
+    workingDir projectDir
+    commandLine 'bash', 'build-android.sh'
+}

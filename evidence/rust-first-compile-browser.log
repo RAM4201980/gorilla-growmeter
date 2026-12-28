@@ -1,0 +1,20 @@
+
+  - button "Close"
+  - generic: Errors
+  - code: Exited with status 101
+  - generic: Standard Error
+  - code:
+    - text: "Compiling playground v0.0.1 (/playground) error: unsafe attribute used without unsafe"
+    - link "--> src/lib.rs:13:3":
+      - /url: "#"
+    - text: "| 13 | #[no_mangle] | ^^^^^^^^^ usage of unsafe attribute | help: wrap the attribute in `unsafe(...)` | 13 | #[unsafe(no_mangle)] | +++++++ + error: unsafe attribute used without unsafe"
+    - link "--> src/lib.rs:18:3":
+      - /url: "#"
+    - text: "| 18 | #[no_mangle] | ^^^^^^^^^ usage of unsafe attribute | help: wrap the attribute in `unsafe(...)` | 18 | #[unsafe(no_mangle)] | +++++++ + error: could not compile `playground` (lib) due to 2 previous errors warning: build failed, waiting for other jobs to finish... error: could not compile `playground` (lib test) due to 2 previous errors"
+  - generic: Standard Output
+  - code
+  - textbox [disabled]
+  - button "Send ⏎" [disabled]:
+    - text: Send
+    - generic: ⏎
+  - button "⋮" [disabled]

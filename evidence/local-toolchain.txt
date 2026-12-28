@@ -1,0 +1,10 @@
+openjdk version "21.0.13.1" 2026-11-17
+OpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)
+gradle: unavailable locally
+kotlinc: unavailable locally
+adb: unavailable locally
+rustc: unavailable locally
+cargo: unavailable locally
+ANDROID_HOME=
+ANDROID_SDK_ROOT=

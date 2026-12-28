@@ -1,0 +1,3 @@
+7cb5550c24c67b177984c450d5ff481238e5612f0ff4668c1f9c67e096997529  HCGT-Gorilla-GrowMeter-Android-Prototype.zip
+f9858fb8f86007aa24a1a670bbb9d618750d8fc8b22c5c5b012398f3269a8456  HCGT-Gorilla-GrowMeter-Android-Build-and-Evidence.zip
+7dd4fc97cd4abb79a408334b957014f0af8f9de77e6d773920e14044de0511d8  HCGT-Gorilla-GrowMeter-debug.apk

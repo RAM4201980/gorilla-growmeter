@@ -1,0 +1,55 @@
+# GrowMeter v0.1.1-dev — review-driven development checkpoint
+**Humboldt County Gorilla Tech | December 27, 2026 (Pacific time)**
+
+## Research scope and method
+Reviewed Photone's live US-English Google Play listing, opened the full review dialog, selected Phone / Most relevant, and separately filtered one-, two-, and three-star written comments. Scrolled the dialog to load subsequent pages until the observed count did not increase. Read 82 one-star, 19 two-star, and 27 three-star comments (128 total), including neutral/mixed three-star comments. The visible listing showed 787 one-star, 107 two-star, and 357 three-star ratings at the time. Ratings are not equivalent to accessible written comments. The public UI may omit regions, languages, devices, non-text ratings, or additional reviews; this is not an exhaustive population census. AppBrain's public excerpt and official Photone support/marketing pages were checked for context and duplicate corroboration, not added to the count. No raw review text or reviewer personal data is stored here.
+
+Sources (accessed December 27, 2026):
+- https://play.google.com/store/apps/details?gl=us&hl=en&id=io.lightray.photone — live filter review comments, developer responses and prices.
+- https://www.appbrain.com/app/photone-grow-light-meter/io.lightray.photone — public excerpts of several written reviews.
+- https://growlightmeter.com/guides/common-mistakes/ — competitor's published statement of device/ambient sensor limitations.
+- https://play.google.com/store/apps/details?gl=US&hl=en_US&id=io.lightray.photone — description of lifetime unlocks and optional subscription.
+
+The reviews are self-reported experiences, not independently verified tests. The developer explains some complaints as legacy access changes, model limitations, or optional calibration and upgrade features. The listing showed 4.5 stars and 500K+ downloads; we do not assert the competitor universally fails or has deceptive intent. The live offer list showed a US $74.99 lifetime Pro purchase and individual $3.99–$4.79 lifetime source unlocks, not proof of a $75/year fee. Our priority is solving customer problems, not copying their interface or making unsupported comparison claims.
+
+## What customers reported / what we did
+| Theme | Review signal | v0.1.1 change or decision |
+|---|---|---|
+| Lost entitlements after reinstall, changed pricing | Users report losing access to formerly free or purchased settings | Existing development features remain accessible without payments, accounts, subscriptions, ads, or paid lamp selections. Future entitlements must be restorable and pricing changes communicated; billing is not implemented. |
+| Inaccurate, inconsistent or zero readings | Strong recurring concern across model types and Android versions | Clear no-sensor, waiting, invalid, paused, held, range-limit, near-limit, variable, and zero-event states. Raw sensor output, reported range/resolution, calibration status. No fabricated readings, no absolute-accuracy claim. Sensor plateau below reported max remains possible. |
+| Required accessories and confusing calibration | Users objected to paper/diffuser detection, required other equipment, model-dependent support | No accessory detection or compulsory setup. Optional reference correction only from a live, steady, nonzero event away from the reported range limit. No false PPFD, DLI, spectrum or automatic Kelvin promises. |
+| Overbearing advice, blocked controls, difficult navigation | Users cited repeated tips, blocked settings, complex initial setup | Lux meter comes first, optional inline help, no tutorials blocking UI, straightforward unit switch, explicit hold, pause/resume, keep-awake toggle and close button. Larger touch controls and accessible grid labels. |
+| Hold / display visibility | Some could not read values while holding device under light or stop/exit the meter | Hold captures the exact delivered sample, timestamps it, and keeps quality flags; release returns live view. Pausing unregisters sensor and clears held/live readings. Foreground only, optional keep-awake. |
+| Loss of data after reinstall | Local state gone after reset / reinstall; feature access distinct from records | All-profile CSV export and portable bounded, versioned record backup/restore. Restore validates first, merges records in one transaction, skips matching content, never intentionally deletes existing records. No raw images or credentials in backup. Not encrypted; user chooses private destination. Device calibration/settings/clear-map markers are NOT restored. Backup limits: 10,000 rows/4 million text characters; CSV export remains available for larger history. |
+| Missing or confusing units | Some wanted foot-candles, clear readings, baseline comparisons | Exact lux to foot-candle unit conversion (not spectral conversion), precision based on sensor-reported resolution, nonzero signal below display resolution shown as less than the display step rather than rounded to zero. Stored values remain lux. |
+| Heatmap usefulness and usability | Requests for usable saved readings/comparisons | Latest saved points reload by profile, space and matching factor; clear sets an ID watermark, preserving history. A map represents latest saved point values, not necessarily a simultaneous session. Imported records can contribute to historical points: clear before starting a fresh map. |
+| Privacy concerns and app crashes | Some reported camera permission/access worries, freezes and unsupported phones | No network, camera permission or account added; camera opens only user-initiated external camera intent (camera app may retain image). File I/O moved off UI thread. No external telemetry added. Actual device freezes, picker behavior and camera privacy behavior still need runtime verification. |
+| Color temperature mismeasurement | Reports of wrong values across hardware | Keep processed RGB sample and externally entered Kelvin clearly distinct; no automatic Kelvin/spectral accuracy claim. |
+| Device coverage / update failures / professional accuracy | Complaints of phone-dependent readings, updates and invalid claims | Preserve previous exact APK/source, regression tests, same package and original debug certificate for version 2 update. No claim that physical calibration improved until comparison tests. |
+
+## Engineering approach
+- Created feature/review-driven-v0.1.1 from the preserved Git checkpoint; did not modify original main/tagged artifacts.
+- Added pure JVM LiveMeter model for event validity, range checking, snapshot/hold/pause, variation indicator, and formatting/units.
+- Moved UI meter to first section, added device details and controls, kept existing manual notes, color sample, schedule, maps, and history.
+- Added RecordBackup codec using bounded text, Base64 field encoding (not encryption), typed/schema validation and fixed header. Merge uses parameterized data and database transaction; identical matching records can be skipped, including intentionally identical records. Invalid import is rejected. File picker operations run in a worker thread.
+- Kept schema version 1 and original app ID; no destructive schema migrations. Grid watermarks use private preferences. Source and original APK retained.
+- Updated standard app version and offline build script to versionCode 2, versionName 0.1.1-dev. Original debug key used through DEBUG_KEYSTORE environment variable; key never added to Git or backup. This is still a debug APK, not a commercial release certificate.
+- No paid APIs, subscriptions, devices or deployment started; used live browser review filtering, web search, installed free local SDK/Gradle/JUnit/SQLite tools and Git. Relevant connected tools prioritized. Not every unrelated plugin invoked.
+
+## User device acceptance (still required)
+1. Before updating, export any important records from the older version. Open the new APK with Android package installer; it should offer Update because the app ID and certificate are intended to match, not a second app. Do not uninstall if update fails.
+2. Check meter opens first, zero/unavailable distinction, current raw sample, range/resolution, and optional calibration label. Record a few light conditions against a trusted independent meter if available.
+3. Hold a value, move phone, save: record must preserve original observation time. Release and pause/resume; confirm pause stops live updates. Test device rotation and leaving/reopening app.
+4. Create two profiles, save grid points, navigate away and return; clear map should not delete history. Switch units; stored records still use lux.
+5. Create CSV exports and a portable record backup using a trusted local document destination. Restore the same backup: matching records should be skipped without duplicates. Reject intentionally malformed backup. Verify existing records survive update. Try recovery only with a safe test database or backup.
+6. Check no unexpected camera access, user-initiated color capture, canceled camera/export and external Kelvin entry. Validate UI controls in larger font settings.
+7. Do not claim professional meter accuracy, reliable PAR/PPFD, actual DLI, automatic spectral color measurement, purchase restoration or Android-device runtime success until appropriate testing is completed.
+
+## Known limits
+No physical meter, Android device connection or hardware-backed emulator in build sandbox. Existing AGP 8.7.3 dependency download had previously failed; fallback uses installed Gradle 8.9 and official SDK build tools. Rust JNI remains source-only; APK uses Kotlin fallback. Seven Robolectric Activity/DB tests are present but not run in this environment. Pure JVM and Python SQLite results are recorded separately in evidence/review-update; they do not establish Android runtime behavior. No remote publish/push.
+
+## Final verified results
+- Offline Gradle final build: SUCCESSFUL in 44 s. Original attempt (before backup feature) 18/18 JVM tests; second build 26/26; final build 27/27. Final tests cover hold, pause, invalid/zero/range values, variation flag, exact unit conversion, low nonzero formatting, bounded backup roundtrip and rejection.
+- Python SQLite: 22/22 tests passed. Query-level checks cover latest map points and profile/factor/watermark isolation, nullable numeric comparison, rollback, and file reopen. These are Python SQLite tests, not the Android RecordStore integration tests.
+- APK checks: ZIP integrity, DEX class presence, alignment, signature v2/v3, app ID and increased versionCode; SAME original debug signing certificate compared to v0.1.0. No internet, camera or external-storage permissions declared. Schema unchanged from previous version. This establishes package-level update prerequisites only; an actual phone update and data retention check are pending.
+- Build logs: evidence/review-update/final-build.log, sqlite-retest.log, apk-verification.log, apk-sha256.txt. Earlier build attempts preserved. Compiler deprecation warnings for window insets and unnecessary safe-call warnings remain; no compile errors.
