@@ -1,3 +1,5 @@
+**Build reliability review (2026-12-30):** [current validation and known blockers](docs/DEBUG-BUILD-2026-12-30.md). The 2026-12-27 Android report is a historical v0.1.0 checkpoint, not the v0.2.7 test count.
+
 **Current Android beta [v0.2.7 Field tools](docs/FIELD-TOOLS-v0.2.7.md)** · [Test APK](apk/GrowMeter-v0.2.7-Test.apk) · [Sandbox evidence](evidence/v0.2.7)
 
 **Previous beta [v0.2.6 test guide](docs/TRANSPARENCY-v0.2.6.md)** · The older milestones below describe previous builds.

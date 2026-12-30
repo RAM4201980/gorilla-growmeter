@@ -1,0 +1,27 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=Android Debug, O=Android, C=US
+Signer #1 certificate SHA-256 digest: cc17543721733a41431b6f226e0dfb643edefa7bf9e1d6b8791a5521511f3bd3
+Signer #1 certificate SHA-1 digest: cc1efe428d3f0d62d86a7d41bd5c0556e4f58dca
+Signer #1 certificate MD5 digest: 8720d944bb5b2494e3cebcb90bb773b3
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: e1ff97c39e389fe5defe55a17779f73b479325d1de5603b530fb511f757dd800
+Signer #1 public key SHA-1 digest: b61c1d742b20035d093dd7caf8dc71abe723d5fc
+Signer #1 public key MD5 digest: 043e064cbe6b4b17088cc0cd91ff47c7
+No errors detected in compressed data of offline/build/preview relative/Gorilla-GrowMeter-debug.apk.
+457c627f6257a9b0e03b05ab7bc1a7d6112cd9fdc03084f79ee4d5582ac633cb  offline/build/preview relative/Gorilla-GrowMeter-debug.apk
+package: name='tech.hcgt.growmeter.preview' versionCode='10' versionName='0.2.7-dev' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+minSdkVersion:'26'
+targetSdkVersion:'35'
+uses-permission: name='android.permission.CAMERA'
+uses-permission: name='android.permission.RECORD_AUDIO'
+application-label:'GrowMeter 0.2.7 Test'
+application: label='GrowMeter 0.2.7 Test' icon=''
+application-debuggable
